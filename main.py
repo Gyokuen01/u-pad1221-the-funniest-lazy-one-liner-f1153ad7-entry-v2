@@ -29,6 +29,13 @@ def main() -> int:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
+    # Write-verify: read the file back and confirm it holds exactly the
+    # validated line, so a silent short write can never pass unnoticed.
+    with open(path, "r", encoding="utf-8", newline="") as f:
+        written = f.read()
+    if written != LINE:
+        print("verification failed: entry.txt does not match LINE", file=sys.stderr)
+        return 1
     print(LINE)
     return 0
 
